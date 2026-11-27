@@ -12,7 +12,7 @@ import itertools
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles, FallingEdge, ReadOnly, RisingEdge
+from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge
 
 MODE_ENCODE = 0
 MODE_DECODE = 1
@@ -65,13 +65,13 @@ async def reset_dut(dut):
 
 
 async def apply(dut, data, check, mode):
-    """Drive inputs on the falling edge, then sample registered outputs after
-    exactly one rising edge (single-cycle latency)."""
-    await FallingEdge(dut.clk)
+    """Drive inputs at a falling edge, let one rising edge capture them
+    (single-cycle latency), then sample the registered outputs half a clock
+    period later so gate-level cell delays have settled."""
     dut.ui_in.value = data
     dut.uio_in.value = (mode << 5) | check
     await RisingEdge(dut.clk)
-    await ReadOnly()
+    await FallingEdge(dut.clk)
     uo = int(dut.uo_out.value)
     uio = int(dut.uio_out.value)
     oe = int(dut.uio_oe.value)
@@ -90,10 +90,9 @@ async def test_reset(dut):
     dut.ui_in.value = 0xA5
     dut.uio_in.value = 0x00
     await RisingEdge(dut.clk)
-    await ReadOnly()
+    await FallingEdge(dut.clk)
     assert int(dut.uo_out.value) == 0, "uo_out not cleared by reset"
     assert int(dut.uio_out.value) == 0, "uio_out not cleared by reset"
-    await FallingEdge(dut.clk)
     dut.rst_n.value = 1
 
 
