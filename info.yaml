@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "SEC-DED Hamming ECC Encoder/Decoder"      # Project title
-  author:       "Dhruv T, Kasanur Paartheep, Shylashree N, RV College of Engineering"
+  author:       "Dhruv T, Kasanur Paartheep,Kshithij Rao, Jitesh R,Shylashree N, RV College of Engineering"
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Single-cycle (13,8) extended Hamming ECC: corrects 1-bit errors and detects 2-bit errors in 8-bit data"      # One line description of what your project does
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
